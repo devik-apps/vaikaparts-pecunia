@@ -4,7 +4,7 @@ info:
   description: >
     Payment backend for the VaikaParts application. This service handles payments through PAPI using MVola, Airtel Money, and Orange Money. It operates independently from the VaikaParts domain backend, which handles the core business logic of the application.
 
-  version: 1.0.0
+  version: 2.0.0
   contact:
     name: Devik'Apps Development Team
     email: vaikaparts@gmail.com

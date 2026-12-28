@@ -1,4 +1,5 @@
 FROM gradle:8.10-jdk21-alpine AS build
+ARG VERSION=2.0.0
 WORKDIR /app
 
 COPY build.gradle settings.gradle ./
@@ -17,7 +18,7 @@ RUN --mount=type=secret,id=github_actor \
     --mount=type=secret,id=github_token \
     GITHUB_ACTOR="" \
     GITHUB_TOKEN="" \
-    ./gradlew bootJar --no-daemon
+    ./gradlew bootJar --no-daemon -PreleaseVersion=${VERSION}
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
